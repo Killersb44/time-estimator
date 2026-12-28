@@ -48,9 +48,20 @@ while True:
     save_records(records)
     print(f"已记录：{task}，偏差倍率 {ratio:.2f}")
 
+sum_ratio = 0
+sum_low = 0
 print("\n全部记录：")
 for record in records:
+    sum_ratio += record['ratio']
+    sum_low += (record['actual'] - record['expected'])
     print(
         f"- {record['task']}：预计 {record['expected']:.1f} 分钟，"
         f"实际 {record['actual']:.1f} 分钟，倍率 {record['ratio']:.2f}"
+    )
+
+if len(records) != 0:
+    print(
+        f"总条数:{len(records)},"
+        f"平均倍率：{sum_ratio/len(records):.2f},"
+        f"平均低估时间：{sum_low/len(records):.2f}"
     )
